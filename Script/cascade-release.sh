@@ -80,7 +80,7 @@ RUNTIME="$BUILD/runtime"; rm -rf "$RUNTIME"
 echo "$REVISION" > "$RUNTIME/cascade-ghostty-revision"
 cp "$ROOT/Cascade/patches/vt/0003-terminal-query-validation.patch" "$RUNTIME/cascade-ghostty-query-patch"
 cp "$ROOT/Cascade/patches/vt/0007-glyph-snapshot.patch" "$RUNTIME/cascade-ghostty-glyph-patch"
-cp "$ROOT/Cascade/patches/vt/0008-graphics-snapshot.patch" "$RUNTIME/cascade-ghostty-graphics-patch"
+cp "$ROOT/Cascade/patches/vt/0008-graphics-policy.patch" "$RUNTIME/cascade-ghostty-graphics-patch"
 rm -f "$BUILD/release/ghostty-vt-runtime.zip"
 (cd "$BUILD" && ditto -c -k --keepParent runtime release/ghostty-vt-runtime.zip)
 
