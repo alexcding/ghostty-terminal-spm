@@ -25,7 +25,6 @@
         var focusBridge: FocusBridgeState = .init()
         var drop: DropState = .init()
         var directTouch: DirectTouchState = .init()
-        var colorSchemeUpdateScheduled = false
 
         open weak var delegate: (any TerminalSurfaceViewDelegate)? {
             get { core.delegate }

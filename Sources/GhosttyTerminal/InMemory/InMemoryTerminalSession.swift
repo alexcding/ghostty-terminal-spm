@@ -121,8 +121,8 @@ public final class InMemoryTerminalSession: @unchecked Sendable {
     /// The version of the actual linked renderer, used for shell identity.
     public static var runtimeVersion: String? {
         let info = ghostty_info()
-        guard let version = info.version, info.version_len > 0, info.version_len <= 128 else { return nil }
-        return String(bytes: UnsafeRawBufferPointer(start: version, count: Int(info.version_len)), encoding: .utf8)
+        guard info.version_len > 0, info.version_len <= 128 else { return nil }
+        return String(bytes: UnsafeRawBufferPointer(start: info.version, count: Int(info.version_len)), encoding: .utf8)
     }
 
     /// Enable daemon-identity-v1 (state plus DA/version/terminfo replies).

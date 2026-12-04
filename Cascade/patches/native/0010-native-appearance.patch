@@ -4,11 +4,11 @@
  GHOSTTY_API bool ghostty_surface_enable_host_state_responses(ghostty_surface_t);
  bool ghostty_surface_enable_host_identity_responses(ghostty_surface_t);
  GHOSTTY_API bool ghostty_surface_enable_host_geometry_responses(ghostty_surface_t);
-+typedef void (*ghostty_surface_host_appearance_cb)(void*, const uint32_t*, size_t);
++typedef void (*ghostty_surface_host_appearance_cb)(void* GHOSTTY_NULLABLE, const uint32_t* GHOSTTY_NULLABLE, size_t);
 +GHOSTTY_API bool ghostty_surface_set_host_appearance_callback(ghostty_surface_t, ghostty_surface_host_appearance_cb);
 +GHOSTTY_API bool ghostty_surface_enable_host_appearance_responses(ghostty_surface_t);
 +GHOSTTY_API bool ghostty_surface_apply_host_appearance(ghostty_surface_t, const uint32_t*, size_t);
- typedef void (*ghostty_surface_host_geometry_cb)(void*, uint16_t, uint16_t, uint32_t, uint32_t, uint32_t, uint32_t);
+ typedef void (*ghostty_surface_host_geometry_cb)(void* GHOSTTY_NULLABLE, uint16_t, uint16_t, uint32_t, uint32_t, uint32_t, uint32_t);
  GHOSTTY_API bool ghostty_surface_set_host_geometry_callback(ghostty_surface_t, ghostty_surface_host_geometry_cb);
  bool ghostty_surface_publish_snapshot_metadata(ghostty_surface_t);
 --- a/src/apprt/embedded.zig
