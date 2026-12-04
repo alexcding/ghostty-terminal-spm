@@ -299,7 +299,6 @@
 
         func updateColorScheme() {
             // Cascade: a view the state has moved on from leaves its scheme alone.
-            // The publish itself is deferred upstream (adoptSoon).
             if let state = delegate as? TerminalViewState,
                let attached = state.attachedPlatformView, attached !== self {
                 return
@@ -313,7 +312,13 @@
                let viewState = delegate as? TerminalViewState,
                viewState.controller === controller
             {
-                viewState.adoptSoon(terminalColorScheme: scheme)
+                // Cascade: the publish waits a turn (as adoptSoon does), and a view
+                // taken out of its window in that turn does not apply what it queued.
+                let wasInWindow = window != nil
+                viewState.publishSoon(.colorScheme) { [weak self] state in
+                    guard let self, !wasInWindow || window != nil else { return }
+                    state.adopt(terminalColorScheme: scheme)
+                }
             } else {
                 controller?.setColorScheme(scheme)
             }
